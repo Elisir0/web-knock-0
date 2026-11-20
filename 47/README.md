@@ -5,18 +5,6 @@
 
 **PUT と PATCH の違い**：PUT はリソースを「全体を置き換え」、PATCH は「一部分だけを変更」する。今回は name の更新のみなので意味的には PATCH に近いが、簡易管理のため PUT で実装した。
 
-## コードの各部分の役割
-
-| 部分 | 役割 |
-|------|------|
-| `app.use(express.json())` | リクエストの JSON ボディを `req.body` で読めるようにするミドルウェア（課題43） |
-| `const items = [...]` | サーバ側で管理する簡易データの配列（課題44・46） |
-| `app.put('/api/items/:id', …)` | `:id` のパスパラメータで対象を特定し（課題45）、内容を更新して返す（本課題47） |
-| `items.find(…)` | id が一致するアイテムを配列から探す |
-| `if (!item) → 404` | 該当するデータがなければ 404 とエラーメッセージ（JSON）を返す |
-| `if (!name) → 400` | name が空なら 400 を返す入力チェック（課題46） |
-| `item.name = name` → `res.json(item)` | 更新を反映し、更新後のアイテムを返す |
-
 ## コード（server.js の該当部分）
 
 ```js
@@ -45,6 +33,19 @@ app.put('/api/items/:id', (req, res) => {
 });
 ```
 
+## コードの各部分の役割
+
+| 部分 | 役割 |
+|------|------|
+| `app.use(express.json())` | リクエストの JSON ボディを `req.body` で読めるようにするミドルウェア |
+| `const items = [...]` | サーバ側で管理する簡易データの配列 |
+| `app.put('/api/items/:id', …)` | `:id` のパスパラメータで対象を特定し、内容を更新して返す |
+| `items.find(…)` | id が一致するアイテムを配列から探す |
+| `if (!item) → 404` | 該当するデータがなければ 404 とエラーメッセージ（JSON）を返す |
+| `if (!name) → 400` | name が空なら 400 を返す入力チェック |
+| `item.name = name` → `res.json(item)` | 更新を反映し、更新後のアイテムを返す |
+
+
 ## 動作確認（curl コマンド例と結果）
 
 ### ① 更新前
@@ -54,7 +55,7 @@ $ curl http://localhost:3000/api/items/2
 {"id":2,"name":"パン"}
 ```
 
-### ② PUT で更新（name を「パン（6枚切り）」に変更）
+### ② PUT で更新（name を変更）
 
 ```bash
 $ curl -i -X PUT -H "Content-Type: application/json" \
