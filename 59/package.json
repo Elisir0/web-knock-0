@@ -1,0 +1,15 @@
+{
+  "name": "task59",
+  "version": "1.0.0",
+  "description": "テーマ5 課題59：登録データの編集・削除機能の実装",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

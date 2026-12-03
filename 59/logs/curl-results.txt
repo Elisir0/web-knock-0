@@ -1,0 +1,39 @@
+=== ① 編集前：GET /api/items ===
+[{"id":1,"name":"牛乳"},{"id":2,"name":"パン"},{"id":3,"name":"卵"}]
+=== ② 編集：PUT /api/items/2 ===
+HTTP/1.1 200 OK
+{"id":2,"name":"パン（6枚切り）"}
+=== ③ 編集後：GET /api/items/2 ===
+{"id":2,"name":"パン（6枚切り）"}
+=== ④ 削除：DELETE /api/items/3 ===
+HTTP/1.1 200 OK
+{"message":"deleted","id":3}
+=== ⑤ 削除後：GET /api/items ===
+[{"id":1,"name":"牛乳"},{"id":2,"name":"パン（6枚切り）"}]
+=== ⑥ 存在しないIDの編集：PUT /api/items/99 ===
+HTTP/1.1 404 Not Found
+{"error":"Item not found"}
+=== ⑦ 存在しないIDの削除：DELETE /api/items/99 ===
+HTTP/1.1 404 Not Found
+{"error":"Item not found"}
+=== ⑧ nameが空：PUT /api/items/1 ===
+HTTP/1.1 400 Bad Request
+{"error":"name is required"}
+=== ⑨ 非数字id：PUT /api/items/abc ===
+HTTP/1.1 400 Bad Request
+{"error":"Invalid id"}
+=== ⑩ 非数字id：DELETE /api/items/abc ===
+HTTP/1.1 400 Bad Request
+{"error":"Invalid id"}
+=== ⑪ idに空白混じり：PUT /api/items/%202 ===
+HTTP/1.1 400 Bad Request
+{"error":"Invalid id"}
+=== ⑫ リクエストボディなし：PUT /api/items/1 ===
+HTTP/1.1 400 Bad Request
+{"error":"name is required"}
+=== ⑬ nameが文字列以外（数字）：PUT /api/items/1 ===
+HTTP/1.1 400 Bad Request
+{"error":"name is required"}
+=== ⑭ nameが空白のみ：PUT /api/items/1 ===
+HTTP/1.1 400 Bad Request
+{"error":"name is required"}
