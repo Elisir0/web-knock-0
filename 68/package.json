@@ -1,0 +1,16 @@
+{
+  "name": "task68-v2",
+  "version": "1.0.0",
+  "description": "テーマ6 課題68：認証が必要なページ／API",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.3.0",
+    "express-session": "^1.19.0"
+  }
+}

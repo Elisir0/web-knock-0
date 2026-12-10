@@ -1,0 +1,13 @@
+=== 前提：ユーザ登録 → ログインしてクッキー取得 ===
+{"message":"registered"}
+HTTP/1.1 200 OK
+{"message":"logged in","userId":1}
+=== ① 未認証でアクセス：GET /api/me → 401 ===
+HTTP/1.1 401 Unauthorized
+{"error":"Authentication required"}
+=== ② ログイン済みでアクセス：GET /api/me → 200 ===
+HTTP/1.1 200 OK
+{"id":1,"username":"alice"}
+=== ③ ログアウト後にアクセス：GET /api/me → 401（閉ループ確認） ===
+HTTP/1.1 401 Unauthorized
+{"error":"Authentication required"}
